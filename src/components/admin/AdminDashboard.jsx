@@ -629,7 +629,7 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
               <label className="admin-field admin-full-span">
                 <span>House Photo Image URL</span>
                 <input
-                  type="url"
+                  type="text"
                   value={draft.homeShowcase.src}
                   onChange={(e) => updateSection('homeShowcase', { src: e.target.value })}
                   placeholder="https://... or /images/home.jpg (leave blank for reserved frame)"
@@ -699,10 +699,10 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
               <label className="admin-field admin-full-span">
                 <span>Family Video / YouTube / Portrait Photo URL</span>
                 <input
-                  type="url"
+                  type="text"
                   value={draft.familyBlessing.videoSrc}
                   onChange={(e) => updateSection('familyBlessing', { videoSrc: e.target.value })}
-                  placeholder="https://... (.mp4, YouTube link, or image URL)"
+                  placeholder="/family-invite-video.mp4 or https://... (.mp4, YouTube link, or image URL)"
                 />
               </label>
 
@@ -933,6 +933,16 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
                   type="url"
                   value={draft.location.mapEmbedUrl}
                   onChange={(e) => updateSection('location', { mapEmbedUrl: e.target.value })}
+                />
+              </label>
+
+              <label className="admin-field admin-full-span">
+                <span>Location Footnote</span>
+                <input
+                  type="text"
+                  value={draft.location.note ?? ''}
+                  onChange={(e) => updateSection('location', { note: e.target.value })}
+                  placeholder="Optional helper text shown below Get Directions"
                 />
               </label>
 

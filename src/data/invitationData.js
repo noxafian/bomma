@@ -50,7 +50,7 @@ export const INVITATION_DATA = {
     videoOverlaySub: 'Tap to watch our invitation message',
     placeholderTitle: 'Family Video / Photo Space',
     placeholderHint: 'Ready for your family video or portrait photo',
-    videoSrc: '',
+    videoSrc: '/family-invite-video.mp4',
     posterSrc: '',
   },
 
@@ -111,7 +111,7 @@ export const INVITATION_DATA = {
       'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3640.9876615734534!2d78.50391767516827!3d17.533245083379096!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTfCsDMxJzU5LjciTiA3OMKwMzAnMjMuNCJF!5e1!3m2!1sen!2sin!4v1796886069123!5m2!1sen!2sin',
     mapQuery: '17.53325,78.5065',
     directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=17.53325,78.5065',
-    note: 'Tap Get Directions for navigation to 17°31\'59.7"N 78°30\'23.4"E',
+    note: 'Tap Get Directions for navigation',
   },
 
   closing: {
@@ -179,7 +179,7 @@ export const INVITATION_DATA = {
       addressLabel: 'చిరునామా',
       addressLines: ['GGM4+7HX', 'సికింద్రాబాద్, తెలంగాణ'],
       directionsLabel: 'దారి చూడండి',
-      note: '17°31\'59.7"N 78°30\'23.4"E దిశల కోసం నొక్కండి',
+      note: 'దిశల కోసం నొక్కండి',
     },
     closing: {
       eyebrow: 'మీ రాక కోసం ఎదురుచూస్తూ',
@@ -210,7 +210,11 @@ export function mergeInvitationData(remote = {}) {
     openingGreeting: { ...INVITATION_DATA.openingGreeting, ...(safeRemote.openingGreeting || {}) },
     hero: { ...INVITATION_DATA.hero, ...(safeRemote.hero || {}) },
     homeShowcase: { ...INVITATION_DATA.homeShowcase, ...(safeRemote.homeShowcase || {}) },
-    familyBlessing: { ...INVITATION_DATA.familyBlessing, ...(safeRemote.familyBlessing || {}) },
+    familyBlessing: {
+      ...INVITATION_DATA.familyBlessing,
+      ...(safeRemote.familyBlessing || {}),
+      videoSrc: safeRemote.familyBlessing?.videoSrc || INVITATION_DATA.familyBlessing.videoSrc,
+    },
     theDay: {
       ...INVITATION_DATA.theDay,
       ...remoteTheDay,

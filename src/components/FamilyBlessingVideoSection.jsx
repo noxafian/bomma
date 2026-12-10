@@ -73,11 +73,12 @@ export default function FamilyBlessingVideoSection({ data }) {
   const togglePlay = () => {
     if (!videoRef.current) return;
     if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsPlaying(true);
+      const playPromise = videoRef.current.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
     } else {
       videoRef.current.pause();
-      setIsPlaying(false);
     }
   };
 
@@ -102,7 +103,7 @@ export default function FamilyBlessingVideoSection({ data }) {
       </ScrollReveal>
 
       <ScrollReveal variant="scale" delay={140} className="family-video-reveal-wrap">
-        <div className="family-video-frame">
+        <div className={`family-video-frame ${isDirectVideo && isPlaying ? 'is-playing' : ''}`}>
           <div className="family-video-topbar">
             <span className="video-top-pill video-top-pill-light">{videoBadge}</span>
             <span className="video-top-pill video-top-pill-gold">{videoLabel}</span>
@@ -119,14 +120,31 @@ export default function FamilyBlessingVideoSection({ data }) {
           ) : isImageFallback ? (
             <img src={videoSrc} alt={videoLabel} className="family-video-player" loading="lazy" />
           ) : isDirectVideo ? (
-            <video
-              ref={videoRef}
-              className="family-video-player"
-              src={videoSrc}
-              poster={posterSrc || undefined}
-              playsInline
-              onEnded={() => setIsPlaying(false)}
-            />
+            <>
+              <video
+                ref={videoRef}
+                className="family-video-player"
+                src={videoSrc}
+                poster={posterSrc || undefined}
+                preload="metadata"
+                playsInline
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                onEnded={() => setIsPlaying(false)}
+              />
+              <button
+                type="button"
+                className="family-video-tap-overlay"
+                onClick={togglePlay}
+                aria-label={isPlaying ? pauseLabel || 'Pause video' : playLabel || 'Play video'}
+              >
+                {!isPlaying && (
+                  <span className="portrait-play-ring family-video-center-play" aria-hidden="true">
+                    <PlayTriangleIcon />
+                  </span>
+                )}
+              </button>
+            </>
           ) : (
             <div className="empty-media-slot empty-media-slot-portrait">
               <span className="portrait-play-ring" aria-hidden="true">
