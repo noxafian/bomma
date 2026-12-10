@@ -1,0 +1,530 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  background-color: var(--light-pearl);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Root application wrapper */
+.app-shell {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  isolation: isolate;
+}
+
+/* =========================================================
+   Full-bleed Atmospheric Background Scene
+   ========================================================= */
+.bg-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 10%, var(--light-ivory) 0%, transparent 44%),
+    radial-gradient(circle at 88% 14%, var(--skin-porcelain) 0%, transparent 44%),
+    radial-gradient(circle at 76% 58%, var(--skin-nude) 0%, transparent 48%),
+    radial-gradient(circle at 18% 85%, var(--light-champagne) 0%, transparent 50%),
+    linear-gradient(160deg, var(--light-ivory) 0%, var(--skin-porcelain) 42%, var(--light-champagne) 76%, var(--skin-porcelain) 100%);
+}
+
+/* Interactive cursor / touch warm golden-peach spotlight */
+.interactive-spotlight {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    520px circle at var(--mx) var(--my),
+    rgba(251, 240, 211, 0.52) 0%,
+    rgba(236, 199, 176, 0.24) 38%,
+    transparent 74%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 0.4s ease;
+}
+
+/* Multi-layered fluid mesh orbs */
+.mesh-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(82px);
+  will-change: transform, opacity;
+}
+
+.orb-ivory-glow {
+  width: min(58vw, 620px);
+  height: min(58vw, 620px);
+  top: -16%;
+  left: -10%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 253, 249, 0.96) 0%,
+    rgba(246, 224, 208, 0.68) 54%,
+    transparent 76%
+  );
+  animation: orbFloatA 18s ease-in-out infinite alternate;
+}
+
+.orb-skin-silk {
+  width: min(70vw, 720px);
+  height: min(70vw, 720px);
+  top: 20%;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  background: radial-gradient(
+    circle,
+    rgba(236, 199, 176, 0.58) 0%,
+    rgba(226, 178, 150, 0.3) 48%,
+    transparent 74%
+  );
+  animation: orbBreathe 15s ease-in-out infinite alternate;
+}
+
+.orb-gold-aura {
+  width: min(46vw, 480px);
+  height: min(46vw, 480px);
+  top: 4%;
+  right: 6%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 240, 211, 0.72) 0%,
+    rgba(230, 198, 124, 0.28) 46%,
+    transparent 74%
+  );
+  animation: orbFloatB 16s ease-in-out infinite alternate;
+}
+
+.orb-blush-base {
+  width: min(62vw, 640px);
+  height: min(62vw, 640px);
+  bottom: -20%;
+  right: -12%;
+  background: radial-gradient(
+    circle,
+    rgba(230, 198, 124, 0.34) 0%,
+    rgba(236, 199, 176, 0.52) 48%,
+    transparent 75%
+  );
+  animation: orbFloatA 21s ease-in-out infinite alternate-reverse;
+}
+
+/* Architectural SVG silk drapes & modern concentric halo rings */
+.silk-architecture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  max-height: 100%;
+  opacity: 0.94;
+}
+
+.halo-parallax {
+  transform-origin: 720px 450px;
+  transform: translate3d(0, calc(var(--scroll-px) * -0.04), 0)
+    rotate(calc(var(--scroll-progress) * 26deg));
+  will-change: transform;
+}
+
+.halo-ring {
+  transform-origin: center;
+  animation: haloPulse 14s ease-in-out infinite alternate;
+}
+
+.halo-ring-delayed {
+  animation-delay: -5s;
+}
+
+/* Canvas golden bokeh & stardust particles */
+.gold-particles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Tactile fine linen / cardstock texture */
+.stationery-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   Centered Modern Glassmorphic Invitation Stage
+   ========================================================= */
+.stage-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 48px) clamp(16px, 3.6vw, 40px);
+  perspective: 1400px;
+}
+
+.invitation-card-shell {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  min-height: clamp(780px, 114svh, 980px);
+  padding: 1.5px;
+  border-radius: 28px;
+  /* Animated metallic gold hairline edge */
+  background: linear-gradient(
+    130deg,
+    rgba(251, 240, 211, 0.92) 0%,
+    rgba(201, 157, 68, 0.58) 28%,
+    rgba(246, 224, 208, 0.65) 54%,
+    rgba(230, 198, 124, 0.85) 78%,
+    rgba(159, 117, 39, 0.52) 100%
+  );
+  background-size: 200% 200%;
+  animation: goldBorderSweep 12s ease-in-out infinite alternate;
+  box-shadow:
+    0 30px 70px rgba(159, 117, 39, 0.13),
+    0 8px 26px rgba(210, 154, 124, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  display: flex;
+}
+
+.invitation-card-glass {
+  position: relative;
+  flex: 1;
+  border-radius: 26.5px;
+  padding: clamp(12px, 2.2vw, 20px);
+  background: linear-gradient(
+    158deg,
+    rgba(255, 253, 249, 0.78) 0%,
+    rgba(246, 224, 208, 0.48) 50%,
+    rgba(252, 246, 238, 0.76) 100%
+  );
+  backdrop-filter: blur(18px) saturate(118%);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(230, 198, 124, 0.28);
+  overflow: hidden;
+  display: flex;
+}
+
+/* Specular light sheen following pointer inside glass surface */
+.card-specular-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(255, 253, 249, 0.46) 0%,
+    rgba(251, 240, 211, 0.14) 45%,
+    transparent 74%
+  );
+  z-index: 0;
+}
+
+.invitation-inner-frame {
+  position: relative;
+  flex: 1;
+  border-radius: 19px;
+  border: 1px solid var(--gold-line-soft);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.44) 0%,
+    rgba(246, 224, 208, 0.16) 52%,
+    rgba(255, 251, 245, 0.48) 100%
+  );
+  padding: clamp(68px, 9vw, 96px) clamp(24px, 5.5vw, 56px) clamp(64px, 8vw, 88px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Top modern architectural crest */
+.stage-top-crest {
+  position: absolute;
+  z-index: 3;
+  top: clamp(14px, 2.6vw, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(240px, 54%);
+  pointer-events: none;
+}
+
+.stage-top-crest svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Bottom subtle symmetry line */
+.stage-bottom-accent {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(14px, 2.4vw, 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(160px, 38%);
+  pointer-events: none;
+}
+
+.stage-bottom-accent svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Modern sleek geometric corner brackets */
+.corner-ornament {
+  position: absolute;
+  z-index: 3;
+  width: clamp(34px, 5.2vw, 50px);
+  height: clamp(34px, 5.2vw, 50px);
+  color: var(--gold-classic);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.corner-tl {
+  top: 10px;
+  left: 10px;
+}
+
+.corner-tr {
+  top: 10px;
+  right: 10px;
+  transform: scaleX(-1);
+}
+
+.corner-bl {
+  bottom: 10px;
+  left: 10px;
+  transform: scaleY(-1);
+}
+
+.corner-br {
+  bottom: 10px;
+  right: 10px;
+  transform: scale(-1, -1);
+}
+
+/* Diagonal botanical leaf sprays */
+.leaf-cluster {
+  position: absolute;
+  z-index: 2;
+  width: clamp(205px, 47.2%, 326px);
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.leaf-cluster-tl {
+  top: 0;
+  left: 0;
+  transform-origin: 0% 0%;
+  animation: leafBreeze 7.5s ease-in-out infinite alternate;
+}
+
+.leaf-cluster-br {
+  bottom: 0;
+  right: 0;
+  transform-origin: 100% 100%;
+  animation: leafBreeze 8.5s ease-in-out infinite alternate-reverse;
+}
+
+.crest-star {
+  transform-origin: 120px 17px;
+  animation: crestTwinkle 4.2s ease-in-out infinite alternate;
+}
+
+/* Top golden scroll progress thread */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 70;
+  pointer-events: none;
+  background: rgba(201, 157, 68, 0.12);
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress));
+  background: linear-gradient(90deg, #e6c67c 0%, #c99d44 55%, #b4862d 100%);
+  box-shadow: 0 0 10px rgba(201, 157, 68, 0.45);
+}
+
+/* Stage content slot ready for upcoming invitation sections */
+.invitation-content {
+  width: 100%;
+  position: relative;
+  z-index: 4;
+}
+
+/* =========================================================
+   Animations
+   ========================================================= */
+@keyframes orbFloatA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, 20px, 0) scale(1.07);
+  }
+}
+
+@keyframes orbFloatB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  100% {
+    transform: translate3d(-24px, 18px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbBreathe {
+  0% {
+    opacity: 0.74;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes haloPulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 0.82;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes goldBorderSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes leafBreeze {
+  0% {
+    transform: rotate(-0.8deg) scale(1);
+  }
+  50% {
+    transform: rotate(0.7deg) scale(1.018);
+  }
+  100% {
+    transform: rotate(1.5deg) scale(1.03);
+  }
+}
+
+@keyframes crestTwinkle {
+  0% {
+    opacity: 0.62;
+    transform: scale(0.92) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .mesh-orb,
+  .halo-ring,
+  .invitation-card-shell,
+  .leaf-cluster,
+  .crest-star {
+    animation: none;
+  }
+
+  .halo-parallax {
+    transform: none;
+  }
+
+  .scroll-progress-track {
+    display: none;
+  }
+
+  .invitation-card-shell {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .invitation-card-shell {
+    min-height: max(680px, calc(100svh - 32px));
+    border-radius: 22px;
+  }
+
+  .invitation-card-glass {
+    border-radius: 20.5px;
+  }
+
+  .invitation-inner-frame {
+    border-radius: 14px;
+  }
+
+  .leaf-cluster {
+    width: clamp(165px, 49%, 230px);
+  }
+
+  .corner-tl,
+  .corner-tr {
+    top: 7px;
+  }
+
+  .corner-bl,
+  .corner-br {
+    bottom: 7px;
+  }
+
+  .corner-tl,
+  .corner-bl {
+    left: 7px;
+  }
+
+  .corner-tr,
+  .corner-br {
+    right: 7px;
+  }
+}
