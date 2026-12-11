@@ -36,7 +36,7 @@ export const INVITATION_DATA = {
     caption: 'A new sanctuary of warmth, peace, and cherished memories.',
     placeholderTitle: 'House Photo Space',
     placeholderHint: 'Ready for your home photograph',
-    src: '',
+    src: '/home.png',
   },
 
   familyBlessing: {
@@ -209,7 +209,11 @@ export function mergeInvitationData(remote = {}) {
     effects: { ...INVITATION_DATA.effects, ...(safeRemote.effects || {}) },
     openingGreeting: { ...INVITATION_DATA.openingGreeting, ...(safeRemote.openingGreeting || {}) },
     hero: { ...INVITATION_DATA.hero, ...(safeRemote.hero || {}) },
-    homeShowcase: { ...INVITATION_DATA.homeShowcase, ...(safeRemote.homeShowcase || {}) },
+    homeShowcase: {
+      ...INVITATION_DATA.homeShowcase,
+      ...(safeRemote.homeShowcase || {}),
+      src: safeRemote.homeShowcase?.src || INVITATION_DATA.homeShowcase.src,
+    },
     familyBlessing: {
       ...INVITATION_DATA.familyBlessing,
       ...(safeRemote.familyBlessing || {}),

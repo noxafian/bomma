@@ -33,6 +33,7 @@ export default function HomeShowcaseSection({ data }) {
   const { eyebrow, badge, caption, placeholderTitle, placeholderHint, src } = data;
   const frameRef = useRef(null);
   const [isRevealed, setIsRevealed] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(false);
 
   useEffect(() => {
     const el = frameRef.current;
@@ -80,11 +81,23 @@ export default function HomeShowcaseSection({ data }) {
 
       <div
         ref={frameRef}
-        className={`home-photo-frame ${isRevealed ? 'home-photo-revealed' : ''}`}
+        className={`home-photo-frame ${isPortrait ? 'home-photo-frame-portrait' : ''} ${
+          isRevealed ? 'home-photo-revealed' : ''
+        }`}
       >
         <div className="home-photo-mask">
           {src ? (
-            <img src={src} alt={badge} className="home-photo-img" loading="lazy" />
+            <img
+              src={src}
+              alt={badge}
+              className="home-photo-img"
+              loading="lazy"
+              decoding="async"
+              onLoad={(e) => {
+                const { naturalWidth, naturalHeight } = e.currentTarget;
+                setIsPortrait(naturalHeight > naturalWidth);
+              }}
+            />
           ) : (
             <div className="empty-media-slot empty-media-slot-landscape">
               <div className="empty-media-icon">
