@@ -190,6 +190,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 680px;
+  min-width: 0;
   min-height: clamp(780px, 114svh, 980px);
   padding: 1.5px;
   border-radius: 28px;
@@ -214,6 +215,7 @@ body {
 .invitation-card-glass {
   position: relative;
   flex: 1;
+  min-width: 0;
   border-radius: 26.5px;
   padding: clamp(12px, 2.2vw, 20px);
   background: linear-gradient(
@@ -248,6 +250,8 @@ body {
 .invitation-inner-frame {
   position: relative;
   flex: 1;
+  min-width: 0;
+  width: 100%;
   border-radius: 19px;
   border: 1px solid var(--gold-line-soft);
   background: linear-gradient(
@@ -386,6 +390,7 @@ body {
 /* Stage content slot ready for upcoming invitation sections */
 .invitation-content {
   width: 100%;
+  min-width: 0;
   position: relative;
   z-index: 4;
 }
@@ -491,21 +496,27 @@ body {
 
 /* Mobile responsiveness */
 @media (max-width: 640px) {
+  .stage-wrapper {
+    padding: 14px 8px 28px;
+  }
+
   .invitation-card-shell {
     min-height: max(680px, calc(100svh - 32px));
     border-radius: 22px;
   }
 
   .invitation-card-glass {
+    padding: 8px;
     border-radius: 20.5px;
   }
 
   .invitation-inner-frame {
     border-radius: 14px;
+    padding: clamp(54px, 12vw, 68px) 14px 52px;
   }
 
   .leaf-cluster {
-    width: clamp(165px, 49%, 230px);
+    width: clamp(148px, 42%, 215px);
   }
 
   .corner-tl,
