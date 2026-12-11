@@ -7,13 +7,103 @@ import {
   setDoc,
 } from 'firebase/firestore';
 import { INVITATION_DATA, mergeInvitationData } from '../data/invitationData.js';
-import { db } from './firebase.js';
+import { db, firebaseConfig } from './firebase.js';
 
 const INVITATION_DOC_REF = doc(db, 'invitation', 'main');
 const ANALYTICS_DOC_REF = doc(db, 'analytics', 'summary');
 
 const DEVICE_COUNTED_KEY = 'bomma_device_counted_v1';
 const BLESSING_SENT_KEY = 'bomma_blessing_sent_v1';
+const WRITE_TIMEOUT_MS = 8000;
+
+function createServiceError(code, message) {
+  const err = new Error(message);
+  err.code = code;
+  return err;
+}
+
+function sanitizeConfigForFirestore(config) {
+  return JSON.parse(JSON.stringify(config));
+}
+
+function withFirestoreTimeout(promise, ms = WRITE_TIMEOUT_MS) {
+  let timer = 0;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = window.setTimeout(() => {
+        reject(
+          createServiceError(
+            'timeout',
+            'Save timed out waiting for Firebase Firestore. Check that Firestore Database & Rules are enabled in Firebase Console.'
+          )
+        );
+      }, ms);
+    }),
+  ]).finally(() => {
+    if (timer) window.clearTimeout(timer);
+  });
+}
+
+/**
+ * Fast REST preflight check (<1s) because Firestore SDK drops into offline retry mode
+ * and hangs writes when Cloud Firestore API or Security Rules reject connections.
+ */
+export async function checkFirestoreStatus() {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 4500);
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/invitation/main?key=${firebaseConfig.apiKey}`;
+    const res = await fetch(url, { method: 'GET', signal: controller.signal });
+
+    if (res.status === 200 || res.status === 404) {
+      return { ok: true, code: 'ok', message: 'Connected to Firebase Firestore' };
+    }
+
+    const body = await res.json().catch(() => ({}));
+    const rawMsg = body?.error?.message || '';
+    const reason = body?.error?.details?.[0]?.reason || '';
+
+    if (res.status === 403 && (/Permission denied on the service/i.test(rawMsg) || reason === 'ACCESS_DENIED')) {
+      return {
+        ok: false,
+        code: 'service-disabled',
+        message:
+          `Cloud Firestore API / Database is not active on project "${firebaseConfig.projectId}" (Google returned: Permission denied on the service). Enable Cloud Firestore API & create the Firestore database in Firebase Console.`,
+      };
+    }
+
+    if (res.status === 403 || res.status === 401) {
+      return {
+        ok: false,
+        code: 'rules-blocked',
+        message:
+          'Firestore Database is active, but Firestore Rules are blocking read/write access. Update Rules in Firebase Console → Firestore Database → Rules.',
+      };
+    }
+
+    return {
+      ok: false,
+      code: 'unavailable',
+      message: rawMsg || `Firestore returned HTTP ${res.status}.`,
+    };
+  } catch {
+    return {
+      ok: false,
+      code: 'unreachable',
+      message: 'Could not reach Cloud Firestore servers. Check your internet connection or Firebase setup.',
+    };
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+async function assertFirestoreWritable() {
+  const status = await checkFirestoreStatus();
+  if (!status.ok) {
+    throw createServiceError(status.code, status.message);
+  }
+}
 
 export function detectDeviceInfo() {
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
@@ -72,21 +162,29 @@ export function subscribeToInvitation(onData, onError) {
 }
 
 export async function saveInvitationConfig(config) {
-  await setDoc(
-    INVITATION_DOC_REF,
-    {
-      ...config,
-      updatedAt: serverTimestamp(),
-    },
-    { merge: true }
+  await assertFirestoreWritable();
+  const payload = sanitizeConfigForFirestore(config);
+  await withFirestoreTimeout(
+    setDoc(
+      INVITATION_DOC_REF,
+      {
+        ...payload,
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    )
   );
 }
 
 export async function resetInvitationConfig() {
-  await setDoc(INVITATION_DOC_REF, {
-    ...INVITATION_DATA,
-    updatedAt: serverTimestamp(),
-  });
+  await assertFirestoreWritable();
+  const payload = sanitizeConfigForFirestore(INVITATION_DATA);
+  await withFirestoreTimeout(
+    setDoc(INVITATION_DOC_REF, {
+      ...payload,
+      updatedAt: serverTimestamp(),
+    })
+  );
 }
 
 /**
@@ -175,16 +273,19 @@ export function subscribeToAnalytics(onSummary, onError) {
 }
 
 export async function resetAnalyticsCounters() {
-  await setDoc(ANALYTICS_DOC_REF, {
-    totalOpens: 0,
-    uniqueDevices: 0,
-    blessingsCount: 0,
-    calendarClicks: 0,
-    directionsClicks: 0,
-    momentsClicks: 0,
-    deviceTypes: { mobile: 0, tablet: 0, desktop: 0 },
-    osCounts: {},
-    browserCounts: {},
-    resetAt: serverTimestamp(),
-  });
+  await assertFirestoreWritable();
+  await withFirestoreTimeout(
+    setDoc(ANALYTICS_DOC_REF, {
+      totalOpens: 0,
+      uniqueDevices: 0,
+      blessingsCount: 0,
+      calendarClicks: 0,
+      directionsClicks: 0,
+      momentsClicks: 0,
+      deviceTypes: { mobile: 0, tablet: 0, desktop: 0 },
+      osCounts: {},
+      browserCounts: {},
+      resetAt: serverTimestamp(),
+    })
+  );
 }

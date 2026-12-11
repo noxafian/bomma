@@ -1,11 +1,24 @@
 import { useEffect, useState } from 'react';
 import { INVITATION_DATA, mergeInvitationData } from '../../data/invitationData.js';
 import {
+  checkFirestoreStatus,
   resetAnalyticsCounters,
   resetInvitationConfig,
   saveInvitationConfig,
   subscribeToAnalytics,
 } from '../../lib/invitationService.js';
+
+const SUGGESTED_FIRESTORE_RULES = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /invitation/main {
+      allow read, write: if true;
+    }
+    match /analytics/summary {
+      allow read, write: if true;
+    }
+  }
+}`;
 
 const TABS = [
   { id: 'moments', label: 'Event & Photos' },
@@ -31,8 +44,24 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
 
   const [summary, setSummary] = useState({});
   const [analyticsError, setAnalyticsError] = useState('');
+  const [firestoreStatus, setFirestoreStatus] = useState({
+    ok: true,
+    code: 'checking',
+    message: 'Checking Firebase Firestore connection...',
+  });
+  const [copiedHelper, setCopiedHelper] = useState('');
   const [confirmResetStats, setConfirmResetStats] = useState(false);
   const [confirmRestoreDefaults, setConfirmRestoreDefaults] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    checkFirestoreStatus().then((status) => {
+      if (active) setFirestoreStatus(status);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!hasUnsavedChanges) {
@@ -100,15 +129,19 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
     setSaveMessage('');
     try {
       await saveInvitationConfig(draft);
+      setFirestoreStatus({ ok: true, code: 'ok', message: 'Connected to Firebase Firestore' });
       setHasUnsavedChanges(false);
-      setSaveMessage('Published live to invitation!');
+      setSaveMessage('Published live to all guest devices!');
       window.setTimeout(() => setSaveMessage(''), 3500);
     } catch (err) {
       setSaveError(
         err?.code === 'permission-denied'
-          ? 'Firestore denied write access. Update your Firestore Rules in Firebase Console first.'
+          ? 'Firestore Rules denied write access. Update Firestore Rules in Firebase Console.'
           : err?.message || 'Failed to save changes.'
       );
+      if (err?.code === 'service-disabled' || err?.code === 'rules-blocked' || err?.code === 'timeout') {
+        checkFirestoreStatus().then(setFirestoreStatus);
+      }
     } finally {
       setSaving(false);
     }
@@ -150,6 +183,19 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
     }
   };
 
+  const copyHelperText = async (key, text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedHelper(key);
+      window.setTimeout(() => setCopiedHelper(''), 2500);
+    } catch {
+      // Ignore clipboard restriction
+    }
+  };
+
+  const firestoreUnavailable = !firestoreStatus.ok && firestoreStatus.code !== 'checking';
+  const showSetupBanner = permissionIssue || analyticsError || saveError || firestoreUnavailable;
+
   const dateCard = draft.theDay.cards.find((c) => c.id === 'date') || {};
   const timeCard = draft.theDay.cards.find((c) => c.id === 'time') || {};
   const moments = draft.theDay.momentsCard;
@@ -163,11 +209,20 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
       <header className="admin-topbar">
         <div className="admin-topbar-inner">
           <div className="admin-brand">
-            <span className="admin-brand-dot" aria-hidden="true" />
+            <span
+              className={`admin-brand-dot ${firestoreUnavailable ? 'admin-brand-dot-warn' : ''}`}
+              aria-hidden="true"
+            />
             <div>
               <h1 className="admin-brand-title">Bomma Family · Admin Studio</h1>
               <p className="admin-brand-sub">
-                {hasUnsavedChanges ? 'Unsaved changes ready to publish' : 'Synced with Firebase Firestore'}
+                {firestoreUnavailable
+                  ? 'Firestore not active yet — live cloud publishing needs Firebase setup'
+                  : firestoreStatus.code === 'checking'
+                    ? 'Checking Firebase Firestore connection...'
+                    : hasUnsavedChanges
+                      ? 'Unsaved changes ready to publish'
+                      : 'Synced live with Firebase Firestore'}
               </p>
             </div>
           </div>
@@ -192,12 +247,46 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
       </header>
 
       <main className="admin-container">
-        {(permissionIssue || analyticsError || saveError) && (
+        {showSetupBanner && (
           <div className="admin-alert-box" role="alert">
-            <strong>Firestore Setup Notice:</strong>{' '}
-            {saveError ||
-              analyticsError ||
-              'Your Firestore Rules are currently blocking read/write access. Apply the Firestore Rules in Firebase Console → Firestore Database → Rules.'}
+            <div>
+              <strong>Firebase Firestore Notice:</strong>{' '}
+              {saveError ||
+                analyticsError ||
+                (!firestoreStatus.ok ? firestoreStatus.message : '') ||
+                'Your Firestore Rules are currently blocking read/write access.'}
+            </div>
+            <p className="admin-alert-steps">
+              To make <strong>Save &amp; Publish</strong> update the main site for all guests: open{' '}
+              <strong>Firebase Console → bomma-c7661 → Build → Firestore Database</strong>, click{' '}
+              <strong>Create database</strong> (or check{' '}
+              <strong>Google Cloud → APIs &amp; Services → Enabled APIs → Cloud Firestore API</strong>),
+              and publish the Rules below. Alternatively, copy your edited JSON below into{' '}
+              <code>src/data/invitationData.js</code> and redeploy.
+            </p>
+            <div className="admin-alert-actions">
+              <button
+                type="button"
+                className="admin-ghost-btn admin-mini-btn"
+                onClick={() => copyHelperText('rules', SUGGESTED_FIRESTORE_RULES)}
+              >
+                {copiedHelper === 'rules' ? '✓ Copied Rules' : 'Copy Firestore Rules'}
+              </button>
+              <button
+                type="button"
+                className="admin-ghost-btn admin-mini-btn"
+                onClick={() => copyHelperText('json', JSON.stringify(draft, null, 2))}
+              >
+                {copiedHelper === 'json' ? '✓ Copied Edited JSON' : 'Copy Edited Config JSON'}
+              </button>
+              <button
+                type="button"
+                className="admin-ghost-btn admin-mini-btn"
+                onClick={() => checkFirestoreStatus().then(setFirestoreStatus)}
+              >
+                Re-check Connection
+              </button>
+            </div>
           </div>
         )}
 
