@@ -771,20 +771,20 @@
 }
 
 .home-photo-frame-portrait {
-  max-width: 310px;
-  aspect-ratio: 9 / 16;
+  max-width: 376px;
+  aspect-ratio: 2 / 3;
 }
 
 .home-photo-frame-portrait .home-photo-img {
-  object-position: center 38%;
+  object-position: center 42%;
 }
 
 .home-photo-mask {
   width: 100%;
   height: 100%;
-  clip-path: inset(12% 32% 8% 32% round 160px 160px 14px 14px);
-  transform: scale(1.08);
-  opacity: 0.42;
+  clip-path: inset(42% 42% 42% 42% round 28px);
+  transform: scale(1.06);
+  opacity: 0.25;
   transition:
     clip-path 1.45s cubic-bezier(0.22, 1, 0.36, 1),
     transform 1.65s cubic-bezier(0.22, 1, 0.36, 1),
@@ -793,7 +793,7 @@
 }
 
 .home-photo-revealed .home-photo-mask {
-  clip-path: inset(0% 0% 0% 0% round 17px 17px 17px 17px);
+  clip-path: inset(0% 0% 0% 0% round 17px);
   transform: scale(1);
   opacity: 1;
 }
@@ -803,8 +803,8 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 62% 85% at 50% 52%,
-    transparent 44%,
+    ellipse 58% 58% at 50% 50%,
+    transparent 38%,
     rgba(251, 240, 211, 0.58) 65%,
     rgba(246, 224, 208, 0.72) 100%
   );
