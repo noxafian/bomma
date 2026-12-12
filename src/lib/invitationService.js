@@ -54,6 +54,9 @@ function sanitizeConfigForFirestore(config) {
   if (clean.theDay?.momentsCard) {
     clean.theDay.momentsCard.googlePhotosUrl = sanitizeSafeUrl(clean.theDay.momentsCard.googlePhotosUrl, '');
   }
+  if (clean.theDay?.watchLive) {
+    clean.theDay.watchLive.youtubeUrl = sanitizeSafeUrl(clean.theDay.watchLive.youtubeUrl, '');
+  }
   if (clean.location) {
     clean.location.directionsUrl = sanitizeSafeUrl(
       clean.location.directionsUrl,

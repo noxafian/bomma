@@ -16,13 +16,13 @@ service cloud.firestore {
       allow read: if true;
       allow create: if request.resource.data.keys().hasOnly([
         'totalOpens', 'uniqueDevices', 'blessingsCount',
-        'calendarClicks', 'directionsClicks', 'momentsClicks',
+        'calendarClicks', 'directionsClicks', 'momentsClicks', 'watchLiveClicks',
         'deviceTypes', 'osCounts', 'browserCounts',
         'lastVisitAt', 'lastBlessingAt', 'resetAt'
       ]);
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly([
         'totalOpens', 'uniqueDevices', 'blessingsCount',
-        'calendarClicks', 'directionsClicks', 'momentsClicks',
+        'calendarClicks', 'directionsClicks', 'momentsClicks', 'watchLiveClicks',
         'deviceTypes', 'osCounts', 'browserCounts',
         'lastVisitAt', 'lastBlessingAt', 'resetAt'
       ]);

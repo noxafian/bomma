@@ -23,13 +23,13 @@ service cloud.firestore {
       allow read: if true;
       allow create: if request.resource.data.keys().hasOnly([
         'totalOpens', 'uniqueDevices', 'blessingsCount',
-        'calendarClicks', 'directionsClicks', 'momentsClicks',
+        'calendarClicks', 'directionsClicks', 'momentsClicks', 'watchLiveClicks',
         'deviceTypes', 'osCounts', 'browserCounts',
         'lastVisitAt', 'lastBlessingAt', 'resetAt'
       ]);
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly([
         'totalOpens', 'uniqueDevices', 'blessingsCount',
-        'calendarClicks', 'directionsClicks', 'momentsClicks',
+        'calendarClicks', 'directionsClicks', 'momentsClicks', 'watchLiveClicks',
         'deviceTypes', 'osCounts', 'browserCounts',
         'lastVisitAt', 'lastBlessingAt', 'resetAt'
       ]);
@@ -220,6 +220,7 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
   const dateCard = draft.theDay.cards.find((c) => c.id === 'date') || {};
   const timeCard = draft.theDay.cards.find((c) => c.id === 'time') || {};
   const moments = draft.theDay.momentsCard;
+  const watchLive = draft.theDay.watchLive || { mode: 'disabled', label: 'Watch Live', youtubeUrl: '' };
   const deviceTypes = summary.deviceTypes || {};
   const osEntries = renderCountEntries(summary.osCounts);
   const browserEntries = renderCountEntries(summary.browserCounts);
@@ -370,6 +371,7 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
                 <span>Cal: {summary.calendarClicks || 0}</span>
                 <span>Map: {summary.directionsClicks || 0}</span>
                 <span>Photos: {summary.momentsClicks || 0}</span>
+                <span>Live: {summary.watchLiveClicks || 0}</span>
               </div>
             </article>
           </div>
@@ -533,6 +535,78 @@ export default function AdminDashboard({ liveConfig, permissionIssue, onLogout, 
                   onChange={(e) =>
                     updateTheDayNested('momentsCard', { comingSoonSubtext: e.target.value })
                   }
+                />
+              </label>
+
+              <div className="admin-full-span admin-divider-line" />
+
+              <div className="admin-full-span">
+                <label className="admin-block-label">Watch Live (YouTube Stream) Button</label>
+                <div className="admin-mode-selector">
+                  {[
+                    {
+                      value: 'enabled',
+                      title: 'Enabled (Live Link Active)',
+                      desc: 'Shows Watch Live above Add to Calendar and opens your YouTube link.',
+                    },
+                    {
+                      value: 'disabled',
+                      title: 'Disabled (Visible / Coming Soon)',
+                      desc: 'Shows Watch Live pill dimmed & non-clickable until stream goes live.',
+                    },
+                    {
+                      value: 'hidden',
+                      title: 'Hidden from Main Site',
+                      desc: 'Removes the Watch Live button completely.',
+                    },
+                  ].map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className={`admin-mode-option ${
+                        watchLive.mode === option.value ? 'admin-mode-option-active' : ''
+                      }`}
+                      onClick={() => updateTheDayNested('watchLive', { mode: option.value })}
+                    >
+                      <strong>{option.title}</strong>
+                      <span>{option.desc}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="admin-full-span">
+                <label className="admin-field">
+                  <span>YouTube Live / Video URL</span>
+                  <div className="admin-url-row">
+                    <input
+                      type="url"
+                      value={watchLive.youtubeUrl || ''}
+                      onChange={(e) =>
+                        updateTheDayNested('watchLive', { youtubeUrl: e.target.value })
+                      }
+                      placeholder="https://youtube.com/live/... or https://youtu.be/..."
+                    />
+                    {/^https?:\/\/.+/i.test(watchLive.youtubeUrl || '') && (
+                      <a
+                        href={watchLive.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="admin-ghost-btn"
+                      >
+                        Test YouTube ↗
+                      </a>
+                    )}
+                  </div>
+                </label>
+              </div>
+
+              <label className="admin-field">
+                <span>Watch Live Button Label</span>
+                <input
+                  type="text"
+                  value={watchLive.label || 'Watch Live'}
+                  onChange={(e) => updateTheDayNested('watchLive', { label: e.target.value })}
                 />
               </label>
 

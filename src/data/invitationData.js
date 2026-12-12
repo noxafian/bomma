@@ -88,6 +88,11 @@ export const INVITATION_DATA = {
       googlePhotosUrl: '',
     },
     lunchNote: 'Followed by lunch at 12:20 PM',
+    watchLive: {
+      mode: 'disabled', // 'hidden' | 'disabled' | 'enabled'
+      label: 'Watch Live',
+      youtubeUrl: '',
+    },
     calendarEvent: {
       title: 'Bomma Family Housewarming',
       description:
@@ -168,6 +173,7 @@ export const INVITATION_DATA = {
       momentsComingSoon: 'త్వరలో వస్తున్నాయి',
       momentsLinkSubtext: 'ఆల్బమ్ చూడండి ↗',
       lunchNote: 'మధ్యాహ్నం 12:20 గం॥లకు శుభ భోజనం',
+      watchLiveLabel: 'లైవ్ చూడండి',
       addToCalendarLabel: 'క్యాలెండర్‌లో చేర్చండి',
       appleSavedLabel: 'ఆహ్వానం డౌన్‌లోడ్ అయింది',
       calendarTitle: 'బొమ్మ కుటుంబం గృహప్రవేశం',
@@ -230,6 +236,10 @@ export function mergeInvitationData(remote = {}) {
       momentsCard: {
         ...INVITATION_DATA.theDay.momentsCard,
         ...(remoteTheDay.momentsCard || {}),
+      },
+      watchLive: {
+        ...INVITATION_DATA.theDay.watchLive,
+        ...(remoteTheDay.watchLive || {}),
       },
       calendarEvent: {
         ...INVITATION_DATA.theDay.calendarEvent,
@@ -314,6 +324,7 @@ export function getLocalizedInvitation(data, lang = 'en') {
         linkSubtext: te.theDay.momentsLinkSubtext,
       },
       uiLabels: {
+        watchLive: te.theDay.watchLiveLabel,
         addToCalendar: te.theDay.addToCalendarLabel,
         appleSaved: te.theDay.appleSavedLabel,
       },

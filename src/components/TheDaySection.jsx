@@ -49,6 +49,15 @@ function FourPointStar() {
   );
 }
 
+function WatchLiveIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="2.5" y="4.5" width="15" height="11" rx="2.5" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M8.5 7.6 L13 10 L8.5 12.4 Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 function CalendarButtonIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -103,7 +112,7 @@ function ProviderIcon({ provider }) {
  * with dynamic Google Photos album link support and 4-provider Calendar dropdown.
  */
 export default function TheDaySection({ data }) {
-  const { eyebrow, cards, momentsCard, lunchNote, calendarEvent, uiLabels } = data;
+  const { eyebrow, cards, momentsCard, lunchNote, watchLive, calendarEvent, uiLabels } = data;
   const [isOpen, setIsOpen] = useState(false);
   const [appleSaved, setAppleSaved] = useState(false);
   const dropdownRef = useRef(null);
@@ -261,6 +270,35 @@ export default function TheDaySection({ data }) {
       <ScrollReveal variant="up" delay={240}>
         <p className="the-day-lunch">{lunchNote}</p>
       </ScrollReveal>
+
+      {watchLive?.mode !== 'hidden' && (
+        <div className="watch-live-wrap">
+          {watchLive?.mode === 'enabled' && /^https?:\/\/.+/i.test(watchLive?.youtubeUrl || '') ? (
+            <a
+              href={watchLive.youtubeUrl.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="calendar-pill-btn watch-live-pill-btn btn-shimmer"
+              onClick={() => trackActionClick('watchLiveClicks')}
+            >
+              <span className="watch-live-dot" aria-hidden="true" />
+              <WatchLiveIcon />
+              <span>{uiLabels?.watchLive || watchLive?.label || 'Watch Live'}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="calendar-pill-btn watch-live-pill-btn watch-live-pill-disabled"
+              disabled
+              aria-disabled="true"
+              title="Live stream link will activate during the ceremony"
+            >
+              <WatchLiveIcon />
+              <span>{uiLabels?.watchLive || watchLive?.label || 'Watch Live'}</span>
+            </button>
+          )}
+        </div>
+      )}
 
       <div ref={dropdownRef} className="calendar-dropdown-wrap">
         <button
