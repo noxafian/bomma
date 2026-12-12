@@ -45,12 +45,12 @@ export const INVITATION_DATA = {
     subMessage:
       'Your gracious presence and warm wishes will make our Gruhapravesam celebration truly memorable.',
     videoBadge: 'Bomma Family',
-    videoLabel: 'Family Invite Video',
+    videoLabel: 'Family Portrait',
     videoOverlayTitle: 'With Love from Our Family',
     videoOverlaySub: 'Tap to watch our invitation message',
     placeholderTitle: 'Family Video / Photo Space',
     placeholderHint: 'Ready for your family video or portrait photo',
-    videoSrc: '/family-invite-video.mp4',
+    videoSrc: '/family-portrait.jpg',
     posterSrc: '',
   },
 
@@ -142,7 +142,7 @@ export const INVITATION_DATA = {
       subMessage:
         'మా గృహప్రవేశ శుభకార్యానికి మీ ఆగమనం, ఆశీస్సులు మాకు ఎంతో ఆనందాన్ని ఇస్తాయి.',
       videoBadge: 'బొమ్మ కుటుంబం',
-      videoLabel: 'కుటుంబ ఆహ్వాన వీడియో',
+      videoLabel: 'కుటుంబ చిత్రం',
       videoOverlayTitle: 'మా కుటుంబం నుండి ప్రేమపూర్వక ఆహ్వానం',
       videoOverlaySub: 'మా ఆహ్వాన సందేశాన్ని చూడండి',
       placeholderTitle: 'కుటుంబ వీడియో / ఫోటో స్థలం',
@@ -217,7 +217,11 @@ export function mergeInvitationData(remote = {}) {
     familyBlessing: {
       ...INVITATION_DATA.familyBlessing,
       ...(safeRemote.familyBlessing || {}),
-      videoSrc: safeRemote.familyBlessing?.videoSrc || INVITATION_DATA.familyBlessing.videoSrc,
+      videoSrc:
+        !safeRemote.familyBlessing?.videoSrc ||
+        safeRemote.familyBlessing?.videoSrc === '/family-invite-video.mp4'
+          ? INVITATION_DATA.familyBlessing.videoSrc
+          : safeRemote.familyBlessing.videoSrc,
     },
     theDay: {
       ...INVITATION_DATA.theDay,

@@ -155,7 +155,7 @@ export default function FamilyBlessingVideoSection({ data }) {
             </div>
           )}
 
-          {!youtubeEmbed && (
+          {!youtubeEmbed && !isImageFallback && (
             <div className="family-video-overlay-footer">
               <p className="family-video-overlay-title">{videoOverlayTitle}</p>
               <p className="family-video-overlay-sub">{videoOverlaySub}</p>

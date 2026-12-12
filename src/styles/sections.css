@@ -893,7 +893,7 @@
 .family-video-frame {
   position: relative;
   width: 100%;
-  max-width: 274px;
+  max-width: 356px;
   aspect-ratio: 9 / 16;
   border-radius: 22px;
   border: 1.5px solid rgba(201, 157, 68, 0.42);
@@ -1760,7 +1760,7 @@
   }
 
   .family-video-frame {
-    max-width: min(274px, 100%);
+    max-width: min(356px, 100%);
   }
 
   .location-map-viewport {
