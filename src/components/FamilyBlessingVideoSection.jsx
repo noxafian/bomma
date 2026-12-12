@@ -106,7 +106,9 @@ export default function FamilyBlessingVideoSection({ data }) {
         <div className={`family-video-frame ${isDirectVideo && isPlaying ? 'is-playing' : ''}`}>
           <div className="family-video-topbar">
             <span className="video-top-pill video-top-pill-light">{videoBadge}</span>
-            <span className="video-top-pill video-top-pill-gold">{videoLabel}</span>
+            {!isImageFallback && (
+              <span className="video-top-pill video-top-pill-gold">{videoLabel}</span>
+            )}
           </div>
 
           {youtubeEmbed ? (
