@@ -12,10 +12,31 @@ const SUGGESTED_FIRESTORE_RULES = `rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /invitation/main {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasAll(['hero', 'theDay', 'location'])
+        && request.resource.data.hero is map
+        && request.resource.data.theDay is map
+        && request.resource.data.location is map;
+      allow delete: if false;
     }
     match /analytics/summary {
-      allow read, write: if true;
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly([
+        'totalOpens', 'uniqueDevices', 'blessingsCount',
+        'calendarClicks', 'directionsClicks', 'momentsClicks',
+        'deviceTypes', 'osCounts', 'browserCounts',
+        'lastVisitAt', 'lastBlessingAt', 'resetAt'
+      ]);
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'totalOpens', 'uniqueDevices', 'blessingsCount',
+        'calendarClicks', 'directionsClicks', 'momentsClicks',
+        'deviceTypes', 'osCounts', 'browserCounts',
+        'lastVisitAt', 'lastBlessingAt', 'resetAt'
+      ]);
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }`;

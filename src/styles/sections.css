@@ -774,8 +774,8 @@
 }
 
 .home-photo-frame-portrait {
-  max-width: 376px;
-  aspect-ratio: 2 / 3;
+  max-width: 440px;
+  aspect-ratio: 9 / 16;
 }
 
 .home-photo-frame-portrait .home-photo-img {

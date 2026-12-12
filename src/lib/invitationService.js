@@ -7,6 +7,7 @@ import {
   setDoc,
 } from 'firebase/firestore';
 import { INVITATION_DATA, mergeInvitationData } from '../data/invitationData.js';
+import { isAdminAuthenticated } from './adminAuth.js';
 import { db, firebaseConfig } from './firebase.js';
 
 const INVITATION_DOC_REF = doc(db, 'invitation', 'main');
@@ -22,8 +23,54 @@ function createServiceError(code, message) {
   return err;
 }
 
+export function sanitizeSafeUrl(raw, fallback = '') {
+  if (!raw || typeof raw !== 'string') return fallback;
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('/')) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return trimmed;
+    }
+    return fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function sanitizeConfigForFirestore(config) {
-  return JSON.parse(JSON.stringify(config));
+  const clean = JSON.parse(JSON.stringify(config));
+  if (clean.homeShowcase) {
+    clean.homeShowcase.src = sanitizeSafeUrl(clean.homeShowcase.src, INVITATION_DATA.homeShowcase.src);
+  }
+  if (clean.familyBlessing) {
+    clean.familyBlessing.videoSrc = sanitizeSafeUrl(
+      clean.familyBlessing.videoSrc,
+      INVITATION_DATA.familyBlessing.videoSrc
+    );
+    clean.familyBlessing.posterSrc = sanitizeSafeUrl(clean.familyBlessing.posterSrc, '');
+  }
+  if (clean.theDay?.momentsCard) {
+    clean.theDay.momentsCard.googlePhotosUrl = sanitizeSafeUrl(clean.theDay.momentsCard.googlePhotosUrl, '');
+  }
+  if (clean.location) {
+    clean.location.directionsUrl = sanitizeSafeUrl(
+      clean.location.directionsUrl,
+      INVITATION_DATA.location.directionsUrl
+    );
+    clean.location.mapEmbedUrl = sanitizeSafeUrl(
+      clean.location.mapEmbedUrl,
+      INVITATION_DATA.location.mapEmbedUrl
+    );
+  }
+  return clean;
+}
+
+function assertAdminSession() {
+  if (!isAdminAuthenticated()) {
+    throw createServiceError('unauthenticated', 'Admin session expired or unauthorized. Please log in again.');
+  }
 }
 
 function withFirestoreTimeout(promise, ms = WRITE_TIMEOUT_MS) {
@@ -162,6 +209,7 @@ export function subscribeToInvitation(onData, onError) {
 }
 
 export async function saveInvitationConfig(config) {
+  assertAdminSession();
   await assertFirestoreWritable();
   const payload = sanitizeConfigForFirestore(config);
   await withFirestoreTimeout(
@@ -177,6 +225,7 @@ export async function saveInvitationConfig(config) {
 }
 
 export async function resetInvitationConfig() {
+  assertAdminSession();
   await assertFirestoreWritable();
   const payload = sanitizeConfigForFirestore(INVITATION_DATA);
   await withFirestoreTimeout(
@@ -273,6 +322,7 @@ export function subscribeToAnalytics(onSummary, onError) {
 }
 
 export async function resetAnalyticsCounters() {
+  assertAdminSession();
   await assertFirestoreWritable();
   await withFirestoreTimeout(
     setDoc(ANALYTICS_DOC_REF, {

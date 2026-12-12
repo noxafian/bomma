@@ -22,7 +22,7 @@ const AdminLogin = lazy(() => import('./components/admin/AdminLogin.jsx'));
 
 function isPathAdmin(pathname) {
   const normalized = (pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
-  return normalized === '/admin';
+  return normalized === '/admin' || normalized.startsWith('/admin/');
 }
 
 export default function App() {
@@ -44,7 +44,7 @@ export default function App() {
     targetY: 0.45,
   });
 
-  // Sync browser back/forward navigation between / and /admin
+  // Sync browser back/forward navigation between / and /admin + apply noindex on /admin
   useEffect(() => {
     const handlePopState = () => {
       setIsAdminRoute(isPathAdmin(window.location.pathname));
@@ -52,6 +52,20 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  useEffect(() => {
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (isAdminRoute) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.setAttribute('name', 'robots');
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute('content', 'noindex, nofollow, noarchive');
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
+  }, [isAdminRoute]);
 
   // Keep single-document live sync active on both `/` and `/admin` (O(1): 1 doc read)
   useEffect(() => {

@@ -36,7 +36,7 @@ export const INVITATION_DATA = {
     caption: 'A new sanctuary of warmth, peace, and cherished memories.',
     placeholderTitle: 'House Photo Space',
     placeholderHint: 'Ready for your home photograph',
-    src: '/home.png',
+    src: '/home.jpg',
   },
 
   familyBlessing: {

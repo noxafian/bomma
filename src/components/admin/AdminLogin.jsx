@@ -1,20 +1,49 @@
-import { useState } from 'react';
-import { setAdminSession, verifyAdminCredentials } from '../../lib/adminAuth.js';
+import { useEffect, useState } from 'react';
+import {
+  getLockoutRemainingSeconds,
+  recordFailedAttempt,
+  setAdminSession,
+  verifyAdminCredentials,
+} from '../../lib/adminAuth.js';
 
 export default function AdminLogin({ onSuccess, onBackToSite }) {
   const [username, setUsername] = useState('');
   const [passcode, setPasscode] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
+  const [lockSeconds, setLockSeconds] = useState(() => getLockoutRemainingSeconds());
+
+  useEffect(() => {
+    if (lockSeconds <= 0) return undefined;
+    const timer = window.setInterval(() => {
+      const rem = getLockoutRemainingSeconds();
+      setLockSeconds(rem);
+      if (rem <= 0) setError('');
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [lockSeconds]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    const activeLock = getLockoutRemainingSeconds();
+    if (activeLock > 0) {
+      setLockSeconds(activeLock);
+      setError(`Too many failed attempts. Try again in ${activeLock}s.`);
+      return;
+    }
+
     if (verifyAdminCredentials(username, passcode)) {
       setAdminSession(true);
       setError('');
       onSuccess();
     } else {
-      setError('Invalid username or passcode. Please try again.');
+      const triggeredLock = recordFailedAttempt();
+      if (triggeredLock > 0) {
+        setLockSeconds(triggeredLock);
+        setError(`Too many failed attempts. Locked for ${triggeredLock}s.`);
+      } else {
+        setError('Invalid username or passcode. Please try again.');
+      }
     }
   };
 
@@ -41,6 +70,7 @@ export default function AdminLogin({ onSuccess, onBackToSite }) {
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Enter username"
               autoComplete="username"
+              disabled={lockSeconds > 0}
               required
             />
           </label>
@@ -54,6 +84,7 @@ export default function AdminLogin({ onSuccess, onBackToSite }) {
                 onChange={(e) => setPasscode(e.target.value)}
                 placeholder="Enter passcode"
                 autoComplete="current-password"
+                disabled={lockSeconds > 0}
                 required
               />
               <button
@@ -73,8 +104,12 @@ export default function AdminLogin({ onSuccess, onBackToSite }) {
             </p>
           )}
 
-          <button type="submit" className="admin-primary-btn admin-login-submit">
-            Unlock Admin Studio
+          <button
+            type="submit"
+            className="admin-primary-btn admin-login-submit"
+            disabled={lockSeconds > 0}
+          >
+            {lockSeconds > 0 ? `Locked (${lockSeconds}s)` : 'Unlock Admin Studio'}
           </button>
         </form>
 
