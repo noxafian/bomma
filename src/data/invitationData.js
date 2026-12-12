@@ -14,7 +14,7 @@ export const INVITATION_DATA = {
     mantra: '॥ श्री गणेशाय नमः ॥',
     eyebrow: 'You Are Invited',
     title: 'Gruhapravesam',
-    hostName: 'Bomma Family',
+    hostName: 'Bommana Boina Vaari Kutumbham',
     dateText: '20 December 2026',
     timeSubtext: 'Sunday · 3:36 AM',
   },
@@ -22,7 +22,7 @@ export const INVITATION_DATA = {
   hero: {
     mantra: '॥ श्री गणेशाय नमः ॥',
     eyebrow: 'With Warm Hearts & Blessings',
-    hostName: 'Bomma Family',
+    hostName: 'Bommana Boina Vaari Kutumbham',
     inviteLine: 'Invites you to',
     eventTitle: 'Housewarming',
     ceremonyTag: 'Ceremony',
@@ -32,7 +32,7 @@ export const INVITATION_DATA = {
   homeShowcase: {
     enabled: true,
     eyebrow: 'Our New Home',
-    badge: 'Bomma Family Residence',
+    badge: 'Bommana Boina Vaari Family Residence',
     caption: 'A new sanctuary of warmth, peace, and cherished memories.',
     placeholderTitle: 'House Photo Space',
     placeholderHint: 'Ready for your home photograph',
@@ -44,13 +44,13 @@ export const INVITATION_DATA = {
     quote: 'A new door, a new beginning, and a home filled with love & blessings.',
     subMessage:
       'Your gracious presence and warm wishes will make our Gruhapravesam celebration truly memorable.',
-    videoBadge: 'Bomma Family',
-    videoLabel: 'Family Portrait',
+    videoBadge: 'Bommana Boina Vaari Kutumbham',
+    videoLabel: 'Family Invite Video',
     videoOverlayTitle: 'With Love from Our Family',
     videoOverlaySub: 'Tap to watch our invitation message',
     placeholderTitle: 'Family Video / Photo Space',
     placeholderHint: 'Ready for your family video or portrait photo',
-    videoSrc: '/family-portrait.jpg',
+    videoSrc: '/family-invite-video.mp4',
     posterSrc: '',
   },
 
@@ -129,7 +129,7 @@ export const INVITATION_DATA = {
   telugu: {
     hero: {
       eyebrow: 'శుభ ఆహ్వానం & ఆశీస్సులతో',
-      hostName: 'బొమ్మ కుటుంబం',
+      hostName: 'బొమ్మన బోయిన వారి కుటుంబం',
       inviteLine: 'మీకు ఆహ్వానం పలుకుచున్నది',
       eventTitle: 'గృహప్రవేశం',
       ceremonyTag: 'శుభ వేడుక',
@@ -137,7 +137,7 @@ export const INVITATION_DATA = {
     },
     homeShowcase: {
       eyebrow: 'మా నూతన గృహం',
-      badge: 'బొమ్మ వారి నూతన నివాసం',
+      badge: 'బొమ్మన బోయిన వారి నూతన నివాసం',
       caption: 'ప్రేమ, శాంతి మరియు మధుర జ్ఞాపకాలతో నిండిన మా కొత్త ఇల్లు.',
       placeholderTitle: 'నూతన గృహ చిత్రం',
       placeholderHint: 'మా కొత్త ఇంటి ఫోటో త్వరలో చేర్చబడుతుంది',
@@ -146,8 +146,8 @@ export const INVITATION_DATA = {
       quote: 'కొత్త ద్వారం, కొత్త ఆరంభం — ప్రేమ మరియు ఆశీస్సులతో నిండిన గృహం.',
       subMessage:
         'మా గృహప్రవేశ శుభకార్యానికి మీ ఆగమనం, ఆశీస్సులు మాకు ఎంతో ఆనందాన్ని ఇస్తాయి.',
-      videoBadge: 'బొమ్మ కుటుంబం',
-      videoLabel: 'కుటుంబ చిత్రం',
+      videoBadge: 'బొమ్మన బోయిన వారి కుటుంబం',
+      videoLabel: 'కుటుంబ ఆహ్వాన వీడియో',
       videoOverlayTitle: 'మా కుటుంబం నుండి ప్రేమపూర్వక ఆహ్వానం',
       videoOverlaySub: 'మా ఆహ్వాన సందేశాన్ని చూడండి',
       placeholderTitle: 'కుటుంబ వీడియో / ఫోటో స్థలం',
@@ -157,8 +157,8 @@ export const INVITATION_DATA = {
       blessingsSentLabel: 'ఆశీస్సులు పంపారు',
       playLabel: 'ప్లే',
       pauseLabel: 'పాజ్',
-      soundOnLabel: 'సౌండ్ ఆన్',
-      unmuteLabel: 'అన్‌మ్యూట్',
+      soundOnLabel: 'సౌండ్: ఆన్',
+      unmuteLabel: 'సౌండ్: ఆఫ్',
     },
     theDay: {
       eyebrow: 'శుభ దినం',
@@ -176,7 +176,7 @@ export const INVITATION_DATA = {
       watchLiveLabel: 'లైవ్ చూడండి',
       addToCalendarLabel: 'క్యాలెండర్‌లో చేర్చండి',
       appleSavedLabel: 'ఆహ్వానం డౌన్‌లోడ్ అయింది',
-      calendarTitle: 'బొమ్మ కుటుంబం గృహప్రవేశం',
+      calendarTitle: 'బొమ్మన బోయిన వారి కుటుంబం గృహప్రవేశం',
     },
     location: {
       eyebrow: 'మా ఇంటికి రండి',
@@ -225,7 +225,7 @@ export function mergeInvitationData(remote = {}) {
       ...(safeRemote.familyBlessing || {}),
       videoSrc:
         !safeRemote.familyBlessing?.videoSrc ||
-        safeRemote.familyBlessing?.videoSrc === '/family-invite-video.mp4'
+        safeRemote.familyBlessing?.videoSrc === '/family-portrait.jpg'
           ? INVITATION_DATA.familyBlessing.videoSrc
           : safeRemote.familyBlessing.videoSrc,
     },
@@ -271,47 +271,84 @@ export function mergeInvitationData(remote = {}) {
   };
 }
 
+function pickLoc(liveEn, defEn, liveTe, defTe) {
+  if (liveTe && liveTe !== defTe) return liveTe;
+  if (
+    liveEn !== undefined &&
+    String(liveEn).trim().toLowerCase() !== String(defEn ?? '').trim().toLowerCase()
+  ) {
+    return liveEn;
+  }
+  return liveTe || liveEn;
+}
+
 /**
  * Resolves a localized view of INVITATION_DATA for the active language ('en' | 'te'),
- * automatically falling back to English data for shared URLs, media, and visibility flags.
+ * preserving any admin-customized English texts, names, dates, or times in Telugu mode
+ * when no separate Telugu override was entered.
  */
 export function getLocalizedInvitation(data, lang = 'en') {
   if (lang !== 'te') return data;
   const te = data.telugu || INVITATION_DATA.telugu;
+  const def = INVITATION_DATA;
+  const defTe = INVITATION_DATA.telugu;
+  const defDate = def.theDay.cards.find((c) => c.id === 'date') || {};
+  const defTime = def.theDay.cards.find((c) => c.id === 'time') || {};
 
   return {
     ...data,
     hero: {
       ...data.hero,
-      ...te.hero,
+      eyebrow: pickLoc(data.hero.eyebrow, def.hero.eyebrow, te.hero.eyebrow, defTe.hero.eyebrow),
+      hostName: pickLoc(data.hero.hostName, def.hero.hostName, te.hero.hostName, defTe.hero.hostName),
+      inviteLine: pickLoc(data.hero.inviteLine, def.hero.inviteLine, te.hero.inviteLine, defTe.hero.inviteLine),
+      eventTitle: pickLoc(data.hero.eventTitle, def.hero.eventTitle, te.hero.eventTitle, defTe.hero.eventTitle),
+      ceremonyTag: pickLoc(data.hero.ceremonyTag, def.hero.ceremonyTag, te.hero.ceremonyTag, defTe.hero.ceremonyTag),
+      quickSummary: pickLoc(data.hero.quickSummary, def.hero.quickSummary, te.hero.quickSummary, defTe.hero.quickSummary),
     },
     homeShowcase: {
       ...data.homeShowcase,
-      ...te.homeShowcase,
+      eyebrow: pickLoc(data.homeShowcase.eyebrow, def.homeShowcase.eyebrow, te.homeShowcase.eyebrow, defTe.homeShowcase.eyebrow),
+      badge: pickLoc(data.homeShowcase.badge, def.homeShowcase.badge, te.homeShowcase.badge, defTe.homeShowcase.badge),
+      caption: pickLoc(data.homeShowcase.caption, def.homeShowcase.caption, te.homeShowcase.caption, defTe.homeShowcase.caption),
+      placeholderTitle: te.homeShowcase.placeholderTitle,
+      placeholderHint: te.homeShowcase.placeholderHint,
     },
     familyBlessing: {
       ...data.familyBlessing,
-      ...te.familyBlessing,
+      quote: pickLoc(data.familyBlessing.quote, def.familyBlessing.quote, te.familyBlessing.quote, defTe.familyBlessing.quote),
+      subMessage: pickLoc(data.familyBlessing.subMessage, def.familyBlessing.subMessage, te.familyBlessing.subMessage, defTe.familyBlessing.subMessage),
+      videoBadge: pickLoc(data.familyBlessing.videoBadge, def.familyBlessing.videoBadge, te.familyBlessing.videoBadge, defTe.familyBlessing.videoBadge),
+      videoLabel: pickLoc(data.familyBlessing.videoLabel, def.familyBlessing.videoLabel, te.familyBlessing.videoLabel, defTe.familyBlessing.videoLabel),
+      videoOverlayTitle: pickLoc(data.familyBlessing.videoOverlayTitle, def.familyBlessing.videoOverlayTitle, te.familyBlessing.videoOverlayTitle, defTe.familyBlessing.videoOverlayTitle),
+      videoOverlaySub: pickLoc(data.familyBlessing.videoOverlaySub, def.familyBlessing.videoOverlaySub, te.familyBlessing.videoOverlaySub, defTe.familyBlessing.videoOverlaySub),
+      readySoonLabel: te.familyBlessing.readySoonLabel,
+      sendBlessingsLabel: te.familyBlessing.sendBlessingsLabel,
+      blessingsSentLabel: te.familyBlessing.blessingsSentLabel,
+      playLabel: te.familyBlessing.playLabel,
+      pauseLabel: te.familyBlessing.pauseLabel,
+      soundOnLabel: te.familyBlessing.soundOnLabel,
+      unmuteLabel: te.familyBlessing.unmuteLabel,
     },
     theDay: {
       ...data.theDay,
       eyebrow: te.theDay.eyebrow,
-      lunchNote: te.theDay.lunchNote,
+      lunchNote: pickLoc(data.theDay.lunchNote, def.theDay.lunchNote, te.theDay.lunchNote, defTe.theDay.lunchNote),
       cards: data.theDay.cards.map((card) => {
         if (card.id === 'date') {
           return {
             ...card,
             label: te.theDay.dateLabel,
-            value: te.theDay.dateValue,
-            subtext: te.theDay.dateSubtext,
+            value: pickLoc(card.value, defDate.value, te.theDay.dateValue, defTe.theDay.dateValue),
+            subtext: pickLoc(card.subtext, defDate.subtext, te.theDay.dateSubtext, defTe.theDay.dateSubtext),
           };
         }
         if (card.id === 'time') {
           return {
             ...card,
             label: te.theDay.timeLabel,
-            value: te.theDay.timeValue,
-            subtext: te.theDay.timeSubtext,
+            value: pickLoc(card.value, defTime.value, te.theDay.timeValue, defTe.theDay.timeValue),
+            subtext: pickLoc(card.subtext, defTime.subtext, te.theDay.timeSubtext, defTe.theDay.timeSubtext),
           };
         }
         return card;
@@ -319,27 +356,39 @@ export function getLocalizedInvitation(data, lang = 'en') {
       momentsCard: {
         ...data.theDay.momentsCard,
         label: te.theDay.momentsLabel,
-        title: te.theDay.momentsTitle,
-        comingSoonSubtext: te.theDay.momentsComingSoon,
+        title: pickLoc(data.theDay.momentsCard?.title, def.theDay.momentsCard.title, te.theDay.momentsTitle, defTe.theDay.momentsTitle),
+        comingSoonSubtext: pickLoc(data.theDay.momentsCard?.comingSoonSubtext, def.theDay.momentsCard.comingSoonSubtext, te.theDay.momentsComingSoon, defTe.theDay.momentsComingSoon),
         linkSubtext: te.theDay.momentsLinkSubtext,
       },
       uiLabels: {
-        watchLive: te.theDay.watchLiveLabel,
+        watchLive: pickLoc(data.theDay.watchLive?.label, def.theDay.watchLive.label, te.theDay.watchLiveLabel, defTe.theDay.watchLiveLabel),
         addToCalendar: te.theDay.addToCalendarLabel,
         appleSaved: te.theDay.appleSavedLabel,
       },
       calendarEvent: {
         ...data.theDay.calendarEvent,
-        title: te.theDay.calendarTitle || data.theDay.calendarEvent.title,
+        title: pickLoc(data.theDay.calendarEvent?.title, def.theDay.calendarEvent.title, te.theDay.calendarTitle, defTe.theDay.calendarTitle),
       },
     },
     location: {
       ...data.location,
-      ...te.location,
+      eyebrow: te.location.eyebrow,
+      title: te.location.title,
+      subtitle: pickLoc(data.location.subtitle, def.location.subtitle, te.location.subtitle, defTe.location.subtitle),
+      addressLabel: te.location.addressLabel,
+      addressLines:
+        JSON.stringify(data.location.addressLines) !== JSON.stringify(def.location.addressLines)
+          ? data.location.addressLines
+          : te.location.addressLines,
+      directionsLabel: te.location.directionsLabel,
+      note: pickLoc(data.location.note, def.location.note, te.location.note, defTe.location.note),
     },
     closing: {
       ...data.closing,
-      ...te.closing,
+      eyebrow: pickLoc(data.closing.eyebrow, def.closing.eyebrow, te.closing.eyebrow, defTe.closing.eyebrow),
+      heading: pickLoc(data.closing.heading, def.closing.heading, te.closing.heading, defTe.closing.heading),
+      message: pickLoc(data.closing.message, def.closing.message, te.closing.message, defTe.closing.message),
+      dateLabel: pickLoc(data.closing.dateLabel, def.closing.dateLabel, te.closing.dateLabel, defTe.closing.dateLabel),
     },
   };
 }

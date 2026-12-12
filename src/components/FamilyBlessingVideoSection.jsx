@@ -174,7 +174,7 @@ export default function FamilyBlessingVideoSection({ data }) {
                 {isPlaying ? pauseLabel || 'Pause' : playLabel || 'Play'}
               </button>
               <button type="button" className="mini-action-pill" onClick={toggleMute}>
-                {isMuted ? unmuteLabel || 'Unmute' : soundOnLabel || 'Sound On'}
+                {isMuted ? unmuteLabel || 'Sound: Off' : soundOnLabel || 'Sound: On'}
               </button>
             </>
           ) : !videoSrc ? (
